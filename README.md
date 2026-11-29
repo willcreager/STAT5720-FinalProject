@@ -60,7 +60,7 @@ To prevent within-ballot data leakage, historical models are evaluated using **L
 Clone the repository and install the required Python dependencies:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/willcreager/STAT5720-FinalProject.git
 cd STAT5720-FinalProject
 pip install -r requirements.txt
 ```
