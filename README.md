@@ -46,25 +46,25 @@ To prevent within-ballot data leakage, historical models are evaluated using **L
 
 ### Sabermetric & Era-Normalized Feature Engineering
 1. **Weighted On-Base Average (wOBA):**
-   $$
-   \text{wOBA} = \frac{0.69\,\text{BB} + 0.89\,\text{1B} + 1.27\,\text{2B} + 1.62\,\text{3B} + 2.10\,\text{HR}}{\text{PA}}
-   $$
+$$
+\text{wOBA} = \frac{0.69\,\text{BB} + 0.89\,\text{1B} + 1.27\,\text{2B} + 1.62\,\text{3B} + 2.10\,\text{HR}}{\text{PA}}
+$$
 2. **Fielding Independent Pitching (FIP):**
-   $$
-   \text{FIP} = \frac{13\,\text{HR} + 3\,\text{BB} - 2\,\text{SO}}{\text{IP}} + 3.10
-   $$
+$$
+\text{FIP} = \frac{13\,\text{HR} + 3\,\text{BB} - 2\,\text{SO}}{\text{IP}} + 3.10
+$$
 3. **Position-Adjusted Two-Way Value Proxy:** Combines batting runs above average (wOBA - 0.315) × PA, prorated FanGraphs/Baseball-Reference positional adjustments
-   $
-   \text{PosAdj}_{162} \times \frac{\text{G}}{162}
-   $
-   , and pitching run prevention
-   $
-   (4.30 - \text{ERA}) \times \frac{\text{IP}}{9} + 0.35\,\text{SV}
-   $.
+$
+\text{PosAdj}_{162} \times \frac{\text{G}}{162}
+$
+, and pitching run prevention
+$
+(4.30 - \text{ERA}) \times \frac{\text{IP}}{9} + 0.35\,\text{SV}
+$.
 4. **Within-`(Season, League)` Z-Scores:** Standardizes each metric \(x_{i,s,\ell}\) relative to qualified peers in the same league and season (sign-inverted for `ERA`, `WHIP`, `FIP`, and `BB/9`):
-   $$
-   Z_{i,s,\ell} = \frac{x_{i,s,\ell} - \mu_{s,\ell}}{\sigma_{s,\ell}}
-   $$
+$$
+Z_{i,s,\ell} = \frac{x_{i,s,\ell} - \mu_{s,\ell}}{\sigma_{s,\ell}}
+$$
 
 ---
 
