@@ -76,10 +76,5 @@ Because the consolidated, entity-resolved dataset (`data/STAT5720-ModelingData.c
    * Out-of-sample 2026 AL/NL MVP and Cy Young predictions and evaluation against official BBWAA totals.
    * Regeneration of all figures in `docs/figures/`.
 
-### 3. Rebuilding the SQL Server Database from Scratch (Optional)
-To re-run the full ETL pipeline against a local Microsoft SQL Server instance (`STAT5720-FinalProject`):
-1. Execute `src/ingest_mlb_data.py` to pull team-stint statistics and standings from `://mlb.com` (2000–2026) and link historical `AwardsSharePlayers.csv` vote shares (`2000–2025`) via the SFBB Player ID Map and MLB API birthdate verification.
-2. Run `src/build_modeling_table.sql` in SQL Server Management Studio (SSMS) to materialize `dbo.mlb_player_season_modeling`.
-
 ---
 
