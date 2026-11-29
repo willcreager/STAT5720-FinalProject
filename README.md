@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Every November, the Baseball Writers’ Association of America (BBWAA) votes on Major League Baseball’s MVP and Cy Young Awards in both the American League (AL) and National League (NL). Because only one player wins per league each season (~0.25% positive rate), naive binary classification discards valuable ballot signal and struggles across shifting run-scoring eras. In this project, we construct a relational SQL Server pipeline spanning 2000–2026 (`20,930` qualified player-seasons), formulate award prediction as continuous vote-share regression (\(\text{Points Won} / \text{Points Max} \in [0, 1]\)), and engineer within-`(Season, League)` Z-scores, leaderboard ranks, sabermetric run proxies (`wOBA`, `FIP`), and positional scarcity adjustments. Evaluated via Leave-One-Season-Out cross-validation (2000–2025) and tested completely out-of-sample on the **2026 BBWAA ballots**, our final models achieve **100% Top-1 Winner Accuracy (4-for-4)** on the 2026 awards—correctly identifying all four unanimous winners—and reproduce the exact 1–5 NL Cy Young ballot ordering (R² = 0.969, ρ = 0.964).
+Every November, the Baseball Writers’ Association of America (BBWAA) votes on Major League Baseball’s MVP and Cy Young Awards in both the American League (AL) and National League (NL). Because only one player wins per league each season (~0.25% positive rate), naive binary classification discards valuable ballot signal and struggles across shifting run-scoring eras. In this project, we construct a relational SQL Server pipeline spanning 2000–2026 (`20,930` qualified player-seasons), formulate award prediction as continuous vote-share regression (Points Won / Points Max, in [0, 1]), and engineer within-`(Season, League)` Z-scores, leaderboard ranks, sabermetric run proxies (`wOBA`, `FIP`), and positional scarcity adjustments. Evaluated via Leave-One-Season-Out cross-validation (2000–2025) and tested completely out-of-sample on the **2026 BBWAA ballots**, our final models achieve **100% Top-1 Winner Accuracy (4-for-4)** on the 2026 awards—correctly identifying all four unanimous winners—and reproduce the exact 1–5 NL Cy Young ballot ordering (R² = 0.969, ρ = 0.964).
 
 ---
 
@@ -36,9 +36,11 @@ Every November, the Baseball Writers’ Association of America (BBWAA) votes on 
 ## Methodology & Mathematics
 
 ### Target Formulation & Validation
-Rather than binary `Win/Loss` classification, we model continuous vote share for candidate i in season s and league \(\ell \in \{\text{AL}, \text{NL}\}\):
+Rather than binary `Win/Loss` classification, we model continuous vote share for candidate i in season s and league l in {AL, NL}:
 
-\[\text{Vote Share}_{i,s,\ell} = \frac{\text{Points Won}_{i,s,\ell}}{\text{Points Max}_{s,\ell}} \in [0, 1]\]
+$$
+\text{Vote Share}_{i,s,\ell} = \frac{\text{Points Won}_{i,s,\ell}}{\text{Points Max}_{s,\ell}} \in [0, 1]
+$$
 
 To prevent within-ballot data leakage, historical models are evaluated using **Leave-One-Season-Out Cross-Validation (LOSO-CV)** across 25 full seasons (2000–2025, excluding 2020), followed by a strict out-of-sample holdout test on the 2026 season.
 
