@@ -57,20 +57,8 @@ $$
 \text{FIP} = \frac{13\,\text{HR} + 3\,\text{BB} - 2\,\text{SO}}{\text{IP}} + 3.10
 $$
 
-3. **Position-Adjusted Two-Way Value Proxy:** Combines batting runs above average (wOBA - 0.315) × PA, prorated FanGraphs/Baseball-Reference positional adjustments
-
-$$
-\text{PosAdj}_{162} \times \frac{\text{G}}{162}
-$$
-
-, and pitching run prevention
-
-$$
-(4.30 - \text{ERA}) \times \frac{\text{IP}}{9} + 0.35\,\text{SV}
-$$
-
 .
-4. **Within-`(Season, League)` Z-Scores:** Standardizes each metric x relative to qualified peers in the same league and season (sign-inverted for `ERA`, `WHIP`, `FIP`, and `BB/9`):
+3. **Within-`(Season, League)` Z-Scores:** Standardizes each metric x relative to qualified peers in the same league and season (sign-inverted for `ERA`, `WHIP`, `FIP`, and `BB/9`):
 
 $$
 Z_{i,s,\ell} = \frac{x_{i,s,\ell} - \mu_{s,\ell}}{\sigma_{s,\ell}}
