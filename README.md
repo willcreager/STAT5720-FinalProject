@@ -84,7 +84,7 @@ pip install -r requirements.txt
 ### 2. Running the Modeling & Evaluation Notebook
 Because the consolidated, entity-resolved dataset (`data/STAT5720-ModelingData.csv`) is included directly in the repository, no local SQL Server setup is required to reproduce the experiments:
 
-1. Open `notebooks/MLB_Award_Vote_Share_Modeling.ipynb` in JupyterLab, VS Code, or Google Colab.
+1. Open `src/notebooks/MLB_Award_Vote_Share_Modeling.ipynb` in JupyterLab, VS Code, or Google Colab.
 2. Run all cells sequentially to execute:
    * Baseline vs. Engineered v1 vs. Engineered v2 Leave-One-Season-Out cross-validation (2000–2025).
    * Out-of-sample 2026 AL/NL MVP and Cy Young predictions and evaluation against official BBWAA totals.
